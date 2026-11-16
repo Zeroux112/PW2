@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Sign Up | Nocturnal</title>
+    <link rel="stylesheet" href="../Styles/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p><a href="../index.html" class="title">Nocturnal</a></p>
+      <nav aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="login.html">Student Login</a>
+        <a href="signup.html" aria-current="page">Sign Up</a>
+        <a href="admin-login.html">Administrator Login</a>
+      </nav>
+    </header>
+    <main>
+      <section class="box form-section">
+        <h1>Student Sign Up</h1>
+        <form method="post" onsubmit="return false;">
+          <label for="student-id">University student ID</label>
+          <input id="student-id" name="student_id" required />
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" required />
+          <label for="phone">Phone number</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+          />
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            aria-describedby="rules"
+            required
+          />
+          <p id="rules">
+            At least 8 characters, one uppercase letter, one number, and one
+            symbol.
+          </p>
+          <button type="submit">Create account</button>
+        </form>
+        <p><a href="login.html">Go to Student Login</a></p>
+      </section>
+    </main>
+    <footer>
+      <h4 class="author">Md Nafis Bin Siddiquei and Robin Kuri | 2026</h4>
+      <p class="middle-mark-footer">WWW Development Technologies | PW2</p>
+    </footer>
+  </body>
+</html>

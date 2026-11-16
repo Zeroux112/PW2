@@ -1,0 +1,281 @@
+
+/* Header and navigation */
+header {
+    background-color: rgb(45, 45, 45);
+    font-family: Arial;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px 18px;
+}
+
+nav a,
+.title {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"],
+.title:hover {
+    color: rgb(94, 228, 94);
+}
+
+.title {
+    font-size: 35px;
+    font-weight: bolder;
+    padding-left: 18px;
+}
+
+/* General page layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    flex: 1;
+}
+
+main a {
+    color: rgb(43, 84, 207);
+}
+
+main a:hover {
+    color: brown;
+}
+
+.intro,
+.box {
+    border-radius: 10px;
+    padding: 30px;
+    margin: 15px;
+    box-shadow: 0px 0px 10px rgb(61, 60, 60);
+}
+
+.intro-title {
+    padding-left: 5px;
+}
+
+.intro-text {
+    padding-left: 15px;
+}
+
+.definition {
+    display: flex;
+}
+
+.definition .box {
+    flex: 1;
+}
+
+.lost-title {
+    color: rgb(43, 84, 207);
+}
+
+.found-title {
+    color: brown;
+    border-left: 4px solid rgb(240, 118, 37);
+    padding-left: 10px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.listing,
+.photo-box {
+    border: 1px solid #777;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.photo-box {
+    background-color: #e8e8e8;
+    max-width: 300px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    text-align: center;
+}
+
+/* Forms */
+.form-section form,
+.filters {
+    display: grid;
+    gap: 8px;
+}
+
+.form-section form {
+    max-width: 500px;
+}
+
+.filters {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    max-width: 500px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    box-sizing: border-box;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #777;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 16px;
+    background-color: #e8e8e8;
+    border: 1px solid #777;
+    border-radius: 4px;
+}
+
+button:hover:not(:disabled) {
+    cursor: pointer;
+    border-color: rgb(43, 84, 207);
+}
+
+nav a:focus-visible,
+.title:focus-visible {
+    outline: 2px solid rgb(94, 228, 94);
+}
+
+main :focus-visible {
+    outline: 2px solid rgb(43, 84, 207);
+    outline-offset: 2px;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #777;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #e8e8e8;
+}
+
+/* Footer */
+footer {
+    background-color: rgb(45, 45, 45);
+    color: white;
+    font-family: Arial;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 10px;
+    margin-top: 40px;
+}
+
+.author {
+    font-size: small;
+}
+
+.middle-mark-footer {
+    font-size: 10px;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    header,
+    .definition {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .title {
+        padding-left: 0;
+    }
+
+    .intro,
+    .box {
+        padding: 15px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Printable summary */
+@media print {
+    header,
+    footer,
+    .no-print {
+        display: none;
+    }
+
+    body,
+    main {
+        display: block;
+        min-height: 0;
+    }
+
+    .box {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .table-container {
+        overflow: visible;
+    }
+}
