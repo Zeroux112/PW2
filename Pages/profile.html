@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Settings | Nocturnal</title>
+    <link rel="stylesheet" href="../Styles/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <nav aria-label="Main navigation">
+        <a href="student-home.html">Home</a>
+        <a href="report-lost.html">File for Lost Item</a>
+        <a href="report-found.html">File for Found Item</a>
+        <a href="items.html">Lost Items</a>
+        <a href="claim.html">Claim a Finding</a>
+        <a href="profile.html" aria-current="page">Profile Settings</a>
+      </nav>
+    </header>
+    <main>
+      <section class="box form-section">
+        <h1>Profile Settings</h1>
+        <p>
+          <a href="my-reports.html">My Reports</a> |
+          <a href="notifications.html">Notifications</a> |
+          <a href="../index.html">Log Out</a>
+        </p>
+        <h2>Change email</h2>
+        <form method="post" onsubmit="return false;">
+          <label for="email">New email address</label>
+          <input id="email" name="email" type="email" required />
+          <label for="email-password">Current password</label>
+          <input
+            id="email-password"
+            name="current_password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="submit" name="action" value="email">
+            Update email
+          </button>
+        </form>
+        <h2>Change password</h2>
+        <form method="post" onsubmit="return false;">
+          <label for="current">Current password</label>
+          <input
+            id="current"
+            name="current_password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <label for="new">New password</label>
+          <input
+            id="new"
+            name="new_password"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            aria-describedby="rules"
+            required
+          />
+          <p id="rules">
+            At least 8 characters, one uppercase letter, one number, and one
+            symbol.
+          </p>
+          <button type="submit" name="action" value="password">
+            Update password
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <h4 class="author">Md Nafis Bin Siddiquei and Robin Kuri | 2026</h4>
+      <p class="middle-mark-footer">WWW Development Technologies | PW2</p>
+    </footer>
+  </body>
+</html>
