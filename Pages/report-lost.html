@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File for Lost Item | Nocturnal</title>
+    <link rel="stylesheet" href="../Styles/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <nav aria-label="Main navigation">
+        <a href="student-home.html">Home</a>
+        <a href="report-lost.html" aria-current="page">File for Lost Item</a>
+        <a href="report-found.html">File for Found Item</a>
+        <a href="items.html">Lost Items</a>
+        <a href="claim.html">Claim a Finding</a>
+        <a href="profile.html">Profile Settings</a>
+      </nav>
+    </header>
+    <main>
+      <section class="box form-section">
+        <h1>File for Lost Item</h1>
+        <form
+          method="post"
+          enctype="multipart/form-data"
+          onsubmit="return false;"
+        >
+          <input type="hidden" name="report_type" value="Lost" />
+          <label for="name">Item name</label>
+          <input id="name" name="name" required />
+          <label for="category">Category (optional)</label>
+          <select id="category" name="category_id">
+            <option value="">Choose a category</option>
+            <option value="1">Phone</option>
+            <option value="2">Watch</option>
+            <option value="3">Books</option>
+            <option value="4">Laptops</option>
+            <option value="5">Accessories</option>
+          </select>
+          <label for="location">Possible location (optional)</label>
+          <input id="location" name="location" />
+          <label for="description">Short description</label>
+          <textarea id="description" name="description" required></textarea>
+          <label for="photo">Item photo</label>
+          <input
+            id="photo"
+            name="photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+          />
+          <button type="submit">Submit report</button>
+        </form>
+        <p><a href="matches.html">Preview possible matches</a></p>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>

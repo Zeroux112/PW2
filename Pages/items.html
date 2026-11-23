@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost Items | Nocturnal</title>
+    <link rel="stylesheet" href="../Styles/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <nav aria-label="Main navigation">
+        <a href="student-home.html">Home</a>
+        <a href="report-lost.html">File for Lost Item</a>
+        <a href="report-found.html">File for Found Item</a>
+        <a href="items.html" aria-current="page">Lost Items</a>
+        <a href="claim.html">Claim a Finding</a>
+        <a href="profile.html">Profile Settings</a>
+      </nav>
+    </header>
+    <main>
+      <section class="box">
+        <h1>Lost Items</h1>
+        <form class="filters" method="get" onsubmit="return false;">
+          <label for="type">Show</label>
+          <select id="type" name="type">
+            <option value="">All</option>
+            <option>Lost</option>
+            <option>Found</option>
+          </select>
+          <label for="name">Name</label>
+          <input type="search" id="name" name="name" />
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">All categories</option>
+            <option>Phone</option>
+            <option>Watch</option>
+            <option>Books</option>
+            <option>Laptops</option>
+            <option>Accessories</option>
+          </select>
+          <button type="submit">Filter</button>
+        </form>
+        <p>Sample results</p>
+        <div class="gallery-grid">
+          <article class="listing">
+            <h2 class="found-title">Black umbrella</h2>
+            <p>Found | Accessories</p>
+            <p>Available for Claim | Posted 2 days ago</p>
+            <p><a href="item-found.html">View umbrella details</a></p>
+            <p>Looking familiar? <a href="claim.html">Claim here</a></p>
+          </article>
+          <article class="listing">
+            <h2 class="lost-title">Blue notebook</h2>
+            <p>Lost | Books | Posted 3 days ago</p>
+            <p><a href="item-lost.html">View notebook details</a></p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <h4 class="author">Md Nafis Bin Siddiquei and Robin Kuri | 2026</h4>
+      <p class="middle-mark-footer">WWW Development Technologies | PW2</p>
+    </footer>
+  </body>
+</html>

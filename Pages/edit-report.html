@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Report | Nocturnal</title>
+    <link rel="stylesheet" href="../Styles/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <nav aria-label="Main navigation">
+        <a href="student-home.html">Home</a>
+        <a href="report-lost.html">File for Lost Item</a>
+        <a href="report-found.html">File for Found Item</a>
+        <a href="items.html">Lost Items</a>
+        <a href="claim.html">Claim a Finding</a>
+        <a href="profile.html">Profile Settings</a>
+      </nav>
+    </header>
+    <main>
+      <section class="box form-section">
+        <h1>Edit Report</h1>
+        <form
+          method="post"
+          enctype="multipart/form-data"
+          onsubmit="return false;"
+        >
+          <input type="hidden" name="item_id" value="105" />
+          <label for="name">Item name</label>
+          <input id="name" name="name" value="Black umbrella" required />
+          <label for="category">Category (optional)</label>
+          <select id="category" name="category_id">
+            <option value="">Choose a category</option>
+            <option value="1">Phone</option>
+            <option value="2">Watch</option>
+            <option value="3">Books</option>
+            <option value="4">Laptops</option>
+            <option value="5" selected>Accessories</option>
+          </select>
+          <label for="location">Possible location (optional)</label>
+          <input id="location" name="location" />
+          <label for="description">Short description</label>
+          <textarea id="description" name="description" required>
+Black folding umbrella with a wooden handle.</textarea
+          >
+          <label for="photo">Replacement photo (optional)</label>
+          <input
+            id="photo"
+            name="photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <button type="submit">Save changes</button>
+        </form>
+        <p><a href="my-reports.html">Back to My Reports</a></p>
+      </section>
+    </main>
+    <footer>
+      <h4 class="author">Md Nafis Bin Siddiquei and Robin Kuri | 2026</h4>
+      <p class="middle-mark-footer">WWW Development Technologies | PW2</p>
+    </footer>
+  </body>
+</html>
