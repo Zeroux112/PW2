@@ -30,8 +30,8 @@ if (
       <p><a href="student-home.php" class="title">Nocturnal</a></p>
       <nav aria-label="Main navigation">
         <a href="student-home.php">Home</a>
-        <a href="report-lost.html">File for Lost Item</a>
-        <a href="report-found.html">File for Found Item</a>
+        <a href="report-lost.php">File for Lost Item</a>
+        <a href="report-found.php">File for Found Item</a>
         <a href="items.html">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
         <a href="profile.php" aria-current="page">Profile Settings</a>
@@ -47,7 +47,7 @@ if (
             value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
           />
           <p>
-            <a href="my-reports.html">My Reports</a> |
+            <a href="my-reports.php">My Reports</a> |
             <a href="notifications.html">Notifications</a> |
             <button type="submit">Log Out</button>
           </p>

@@ -30,8 +30,8 @@ if (
       <p><a href="student-home.php" class="title">Nocturnal</a></p>
       <nav aria-label="Main navigation">
         <a href="student-home.php" aria-current="page">Home</a>
-        <a href="report-lost.html">File for Lost Item</a>
-        <a href="report-found.html">File for Found Item</a>
+        <a href="report-lost.php">File for Lost Item</a>
+        <a href="report-found.php">File for Found Item</a>
         <a href="items.html">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
         <a href="profile.php">Profile Settings</a>
@@ -46,7 +46,7 @@ if (
             campus.
           </p>
           <p>
-            <a href="report-lost.html">Report a lost item</a> |
+            <a href="report-lost.php">Report a lost item</a> |
             <a href="items.html">Browse items</a>
           </p>
         </div>
@@ -54,7 +54,7 @@ if (
       <section class="definition">
         <article class="box">
           <h2 class="lost-title">Your reports</h2>
-          <p><a href="my-reports.html">View and manage your listings</a></p>
+          <p><a href="my-reports.php">View and manage your listings</a></p>
         </article>
         <article class="box">
           <h2 class="found-title">Notifications</h2>
