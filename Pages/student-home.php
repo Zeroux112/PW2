@@ -1,3 +1,22 @@
+<?php
+
+session_start([
+    'use_strict_mode' => true,
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => !empty($_SERVER['HTTPS'])
+        && $_SERVER['HTTPS'] !== 'off'
+]);
+
+if (
+    empty($_SESSION['user_id'])
+    || ($_SESSION['role'] ?? '') !== 'student'
+) {
+    header('Location: login.php');
+    exit;
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,14 +27,14 @@
   </head>
   <body>
     <header>
-      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <p><a href="student-home.php" class="title">Nocturnal</a></p>
       <nav aria-label="Main navigation">
-        <a href="student-home.html" aria-current="page">Home</a>
+        <a href="student-home.php" aria-current="page">Home</a>
         <a href="report-lost.html">File for Lost Item</a>
         <a href="report-found.html">File for Found Item</a>
         <a href="items.html">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
-        <a href="profile.html">Profile Settings</a>
+        <a href="profile.php">Profile Settings</a>
       </nav>
     </header>
     <main>

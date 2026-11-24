@@ -52,11 +52,13 @@ main {
     flex: 1;
 }
 
-main a {
+main a,
+.profile-actions button {
     color: rgb(43, 84, 207);
 }
 
-main a:hover {
+main a:hover,
+.profile-actions button:hover:not(:disabled) {
     color: brown;
 }
 
@@ -94,6 +96,12 @@ main a:hover {
     padding-left: 10px;
 }
 
+.home-report-cards .lost-title,
+.home-report-cards .found-title {
+    border-left: 4px solid currentColor;
+    padding-left: 10px;
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -125,6 +133,18 @@ main a:hover {
 
 .form-section form {
     max-width: 500px;
+}
+
+.form-section .profile-actions {
+    display: block;
+    max-width: none;
+}
+
+.profile-actions button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
 }
 
 .filters {

@@ -1,3 +1,22 @@
+<?php
+
+session_start([
+    'use_strict_mode' => true,
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => !empty($_SERVER['HTTPS'])
+        && $_SERVER['HTTPS'] !== 'off'
+]);
+
+if (
+    empty($_SESSION['user_id'])
+    || ($_SESSION['role'] ?? '') !== 'student'
+) {
+    header('Location: login.php');
+    exit;
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -8,24 +27,31 @@
   </head>
   <body>
     <header>
-      <p><a href="student-home.html" class="title">Nocturnal</a></p>
+      <p><a href="student-home.php" class="title">Nocturnal</a></p>
       <nav aria-label="Main navigation">
-        <a href="student-home.html">Home</a>
+        <a href="student-home.php">Home</a>
         <a href="report-lost.html">File for Lost Item</a>
         <a href="report-found.html">File for Found Item</a>
         <a href="items.html">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
-        <a href="profile.html" aria-current="page">Profile Settings</a>
+        <a href="profile.php" aria-current="page">Profile Settings</a>
       </nav>
     </header>
     <main>
       <section class="box form-section">
         <h1>Profile Settings</h1>
-        <p>
-          <a href="my-reports.html">My Reports</a> |
-          <a href="notifications.html">Notifications</a> |
-          <a href="../index.html">Log Out</a>
-        </p>
+        <form class="profile-actions" method="post" action="logout.php">
+          <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
+          />
+          <p>
+            <a href="my-reports.html">My Reports</a> |
+            <a href="notifications.html">Notifications</a> |
+            <button type="submit">Log Out</button>
+          </p>
+        </form>
         <h2>Change email</h2>
         <form method="post" onsubmit="return false;">
           <label for="email">New email address</label>
