@@ -299,3 +299,16 @@ footer {
         overflow: visible;
     }
 }
+
+.gallery-grid .listing {
+    min-width: 0;
+}
+
+.gallery-grid .listing img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 12px;
+}

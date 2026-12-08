@@ -86,7 +86,7 @@ $location = $report['location'] ?? '';
 $description = $report['description'];
 
 $isFound = $report['report_type'] === 'Found';
-$uploadDirectory = dirname(__DIR__, 3) . '/nocturnal_uploads';
+$uploadDirectory = dirname(__DIR__) . '/uploads';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim(postedValue('name'));
@@ -301,7 +301,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="student-home.php">Home</a>
         <a href="report-lost.php">File for Lost Item</a>
         <a href="report-found.php">File for Found Item</a>
-        <a href="items.html">Lost Items</a>
+        <a href="items.php">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
         <a href="profile.php">Profile Settings</a>
       </nav>

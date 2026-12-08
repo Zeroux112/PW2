@@ -44,7 +44,7 @@ $description = '';
 $success = $_SESSION['report_success'] ?? '';
 unset($_SESSION['report_success']);
 
-$uploadDirectory = dirname(__DIR__, 3) . '/nocturnal_uploads';
+$uploadDirectory = dirname(__DIR__) . '/uploads';
 
 try {
     $statement = $pdo->query(
@@ -73,8 +73,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Item name is required and must be within 150 characters.';
     }
 
-    if (mb_strlen($location) > 255) {
-        $errors[] = 'Possible location must be within 255 characters.';
+    if ($location === '' || mb_strlen($location) > 255) {
+        $errors[] = 'Possible location is required and must be within 255 characters.';
     }
 
     if ($description === '' || mb_strlen($description) > 5000) {
@@ -86,78 +86,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         array_column($categories, 'category_id')
     );
 
-    if (
-        $categoryId !== ''
-        && !in_array($categoryId, $validCategoryIds, true)
-    ) {
-        $errors[] = 'Choose a valid category or leave the category empty.';
+    if (!in_array($categoryId, $validCategoryIds, true)) {
+        $errors[] = 'Choose a valid category.';
     }
 
     $photo = $_FILES['photo'] ?? null;
     $extension = '';
 
-    if (
-        !is_array($photo)
-        || !isset($photo['error'])
-        || !is_int($photo['error'])
-    ) {
-        $errors[] = 'Choose an item photo.';
-    } elseif ($photo['error'] !== UPLOAD_ERR_OK) {
-        $errors[] = 'The photo could not be uploaded. Select a photo under 2 MB.';
-    } elseif (
-        !isset($photo['tmp_name'])
-        || !is_string($photo['tmp_name'])
-        || !is_uploaded_file($photo['tmp_name'])
-    ) {
-        $errors[] = 'The photo upload is invalid.';
-    } elseif (
-        filesize($photo['tmp_name']) === 0
-        || filesize($photo['tmp_name']) > 2 * 1024 * 1024
-    ) {
-        $errors[] = 'The photo must be a non-empty file under 2 MB.';
-    } else {
-        $allowedTypes = [
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/webp' => 'webp'
-        ];
-
-        $fileInfo = new finfo(FILEINFO_MIME_TYPE);
-        $mimeType = $fileInfo->file($photo['tmp_name']);
-        $imageInfo = @getimagesize($photo['tmp_name']);
-
+    if ($photo !== null && ($photo['error'] ?? null) !== UPLOAD_ERR_NO_FILE) {
         if (
-            !isset($allowedTypes[$mimeType])
-            || $imageInfo === false
-            || $imageInfo['mime'] !== $mimeType
+            !is_array($photo)
+            || !isset($photo['error'])
+            || !is_int($photo['error'])
         ) {
-            $errors[] = 'Choose a valid JPEG, PNG, or WebP image.';
+            $errors[] = 'The photo upload is invalid.';
+        } elseif ($photo['error'] !== UPLOAD_ERR_OK) {
+            $errors[] = 'The photo could not be uploaded. Select a photo under 2 MB.';
+        } elseif (
+            !isset($photo['tmp_name'])
+            || !is_string($photo['tmp_name'])
+            || !is_uploaded_file($photo['tmp_name'])
+        ) {
+            $errors[] = 'The photo upload is invalid.';
+        } elseif (
+            filesize($photo['tmp_name']) === 0
+            || filesize($photo['tmp_name']) > 2 * 1024 * 1024
+        ) {
+            $errors[] = 'The photo must be a non-empty file under 2 MB.';
         } else {
-            $extension = $allowedTypes[$mimeType];
+            $allowedTypes = [
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/webp' => 'webp'
+            ];
+
+            $fileInfo = new finfo(FILEINFO_MIME_TYPE);
+            $mimeType = $fileInfo->file($photo['tmp_name']);
+            $imageInfo = @getimagesize($photo['tmp_name']);
+
+            if (
+                !isset($allowedTypes[$mimeType])
+                || $imageInfo === false
+                || $imageInfo['mime'] !== $mimeType
+            ) {
+                $errors[] = 'Choose a valid JPEG, PNG, or WebP image.';
+            } else {
+                $extension = $allowedTypes[$mimeType];
+            }
         }
     }
 
     if (empty($errors)) {
+        $filename = '';
         $savedPhoto = '';
 
         try {
-            if (
-                !is_dir($uploadDirectory)
-                || !is_writable($uploadDirectory)
-            ) {
-                throw new RuntimeException(
-                    'Upload folder is missing or is not writable.'
-                );
+            if ($extension !== '') {
+                if (
+                    !is_dir($uploadDirectory)
+                    || !is_writable($uploadDirectory)
+                ) {
+                    throw new RuntimeException(
+                        'Upload folder is missing or is not writable.'
+                    );
+                }
+
+                $filename = bin2hex(random_bytes(16)) . '.' . $extension;
+                $destination = $uploadDirectory . '/' . $filename;
+
+                if (!move_uploaded_file($photo['tmp_name'], $destination)) {
+                    throw new RuntimeException('Could not save the uploaded photo.');
+                }
+
+                $savedPhoto = $destination;
             }
-
-            $filename = bin2hex(random_bytes(16)) . '.' . $extension;
-            $destination = $uploadDirectory . '/' . $filename;
-
-            if (!move_uploaded_file($photo['tmp_name'], $destination)) {
-                throw new RuntimeException('Could not save the uploaded photo.');
-            }
-
-            $savedPhoto = $destination;
 
             $statement = $pdo->prepare(
                 "INSERT INTO items
@@ -186,10 +188,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $statement->execute([
                 'reporter_id' => $_SESSION['user_id'],
-                'category_id' => $categoryId === '' ? null : $categoryId,
+                'category_id' => $categoryId,
                 'name' => $name,
                 'description' => $description,
-                'location' => $location === '' ? null : $location,
+                'location' => $location,
                 'photo_path' => $filename
             ]);
 
@@ -227,7 +229,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="student-home.php">Home</a>
         <a href="report-lost.php" aria-current="page">File for Lost Item</a>
         <a href="report-found.php">File for Found Item</a>
-        <a href="items.html">Lost Items</a>
+        <a href="items.php">Lost Items</a>
         <a href="claim.html">Claim a Finding</a>
         <a href="profile.php">Profile Settings</a>
       </nav>
@@ -269,8 +271,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             required
           />
 
-          <label for="category">Category (optional)</label>
-          <select id="category" name="category_id">
+          <label for="category">Category</label>
+          <select id="category" name="category_id" required>
             <option value="">Choose a category</option>
 
             <?php foreach ($categories as $category): ?>
@@ -284,12 +286,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endforeach; ?>
           </select>
 
-          <label for="location">Possible location (optional)</label>
+          <label for="location">Possible location</label>
           <input
             id="location"
             name="location"
             maxlength="255"
             value="<?= escape($location) ?>"
+            required
           />
 
           <label for="description">Short description</label>
@@ -300,18 +303,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             required
           ><?= escape($description) ?></textarea>
 
-          <label for="photo">Item photo</label>
+          <label for="photo">Item photo (optional)</label>
           <input
             id="photo"
             name="photo"
             type="file"
             accept="image/jpeg,image/png,image/webp"
             aria-describedby="photo-help"
-            required
           />
           <p id="photo-help">
             JPEG, PNG, or WebP. Maximum 2 MB.
-            If the form shows an error, select the photo again.
+            If you selected a photo and the form shows an error, select it again.
           </p>
 
           <button type="submit">Submit report</button>
