@@ -74,7 +74,7 @@ function escapeHtml($value)
         <a href="report-lost.php">File for Lost Item</a>
         <a href="report-found.php">File for Found Item</a>
         <a href="items.php" aria-current="page">Lost Items</a>
-        <a href="claim.html">Claim a Finding</a>
+        <a href="claim.php">Claim a Finding</a>
         <a href="profile.php">Profile Settings</a>
       </nav>
     </header>
@@ -147,7 +147,7 @@ function escapeHtml($value)
                 </p>
 
                 <?php if ($item['report_type'] === 'Found'): ?>
-                  <p><a href="claim.html">Claim this finding</a></p>
+                  <p><a href="claim.php">Claim this finding</a></p>
                 <?php endif; ?>
               </article>
             <?php endforeach; ?>

@@ -230,7 +230,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="report-lost.php" aria-current="page">File for Lost Item</a>
         <a href="report-found.php">File for Found Item</a>
         <a href="items.php">Lost Items</a>
-        <a href="claim.html">Claim a Finding</a>
+        <a href="claim.php">Claim a Finding</a>
         <a href="profile.php">Profile Settings</a>
       </nav>
     </header>
