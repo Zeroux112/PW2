@@ -59,7 +59,7 @@ if (
         <article class="box">
           <h2 class="found-title">Notifications</h2>
           <p>
-            <a href="notifications.html">Check claims and pickup updates</a>
+            <a href="notifications.php">Check claims and pickup updates</a>
           </p>
         </article>
       </section>

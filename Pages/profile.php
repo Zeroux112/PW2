@@ -48,7 +48,7 @@ if (
           />
           <p>
             <a href="my-reports.php">My Reports</a> |
-            <a href="notifications.html">Notifications</a> |
+            <a href="notifications.php">Notifications</a> |
             <button type="submit">Log Out</button>
           </p>
         </form>

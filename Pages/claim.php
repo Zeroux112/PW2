@@ -257,7 +257,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </form>
         <?php endif; ?>
 
-        <p><a href="notifications.html">Preview notifications</a></p>
+        <p><a href="notifications.php">Preview notifications</a></p>
       </section>
     </main>
 
