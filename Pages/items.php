@@ -1,6 +1,13 @@
 <?php
+
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    session_start([
+        'use_strict_mode' => true,
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+        'cookie_secure' => !empty($_SERVER['HTTPS'])
+            && $_SERVER['HTTPS'] !== 'off'
+    ]);
 }
 
 if (!isset($_SESSION['user_id'])) {
@@ -10,9 +17,79 @@ if (!isset($_SESSION['user_id'])) {
 
 require_once __DIR__ . '/../Includes/db.php';
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+/* Save the layout preference in a cookie. */
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && ($_POST['action'] ?? '') === 'save_view'
+) {
+    $token = $_POST['csrf_token'] ?? '';
+    $newView = $_POST['view'] ?? '';
+
+    if (
+        !is_string($token)
+        || !hash_equals($_SESSION['csrf_token'], $token)
+    ) {
+        http_response_code(400);
+        exit('The request could not be verified. Refresh and try again.');
+    }
+
+    if (!is_string($newView) || !in_array($newView, ['cards', 'list'], true)) {
+        http_response_code(400);
+        exit('Choose a valid display option.');
+    }
+
+    setcookie('items_view', $newView, [
+        'expires' => time() + (30 * 24 * 60 * 60),
+        'path' => '/PW2',
+        'secure' => !empty($_SERVER['HTTPS'])
+            && $_SERVER['HTTPS'] !== 'off',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+
+    /* Keep the current filters when the page reloads. */
+    $redirectFilters = [];
+
+    $filterType = $_POST['filter_type'] ?? '';
+    if (is_string($filterType) && in_array($filterType, ['Lost', 'Found'], true)) {
+        $redirectFilters['type'] = $filterType;
+    }
+
+    $filterName = $_POST['filter_name'] ?? '';
+    if (is_string($filterName) && trim($filterName) !== '') {
+        $redirectFilters['name'] = trim($filterName);
+    }
+
+    $filterCategory = $_POST['filter_category'] ?? '';
+    if (
+        is_string($filterCategory)
+        && ctype_digit($filterCategory)
+        && (int) $filterCategory > 0
+    ) {
+        $redirectFilters['category'] = $filterCategory;
+    }
+
+    $redirect = 'items.php';
+    if (!empty($redirectFilters)) {
+        $redirect .= '?' . http_build_query($redirectFilters);
+    }
+
+    header('Location: ' . $redirect);
+    exit;
+}
+
 $type = $_GET['type'] ?? '';
-$name = trim($_GET['name'] ?? '');
-$categoryId = (int)($_GET['category'] ?? 0);
+$name = trim(is_string($_GET['name'] ?? null) ? $_GET['name'] : '');
+$categoryId = (int) ($_GET['category'] ?? 0);
+
+$view = $_COOKIE['items_view'] ?? 'cards';
+if (!in_array($view, ['cards', 'list'], true)) {
+    $view = 'cards';
+}
 
 $categoryStatement = $pdo->query(
     "SELECT category_id, name FROM categories ORDER BY name"
@@ -88,6 +165,46 @@ function escapeHtml($value)
     <main>
       <section class="box">
         <h1>Browse Items</h1>
+        <form class="filters no-print" method="post" action="items.php">
+          <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= escapeHtml($_SESSION['csrf_token']) ?>"
+          />
+          <input type="hidden" name="action" value="save_view" />
+
+          <input
+            type="hidden"
+            name="filter_type"
+            value="<?= escapeHtml($type) ?>"
+          />
+          <input
+            type="hidden"
+            name="filter_name"
+            value="<?= escapeHtml($name) ?>"
+          />
+          <input
+            type="hidden"
+            name="filter_category"
+            value="<?= (int) $categoryId ?>"
+          />
+
+          <label for="items-view">Display items as</label>
+          <select id="items-view" name="view">
+            <option value="cards" <?= $view === 'cards' ? 'selected' : '' ?>>
+              Cards
+            </option>
+            <option value="list" <?= $view === 'list' ? 'selected' : '' ?>>
+              List
+            </option>
+          </select>
+
+          <button type="submit">Save display preference</button>
+        </form>
+
+        <p class="no-print">
+          Your display preference is saved in a cookie for 30 days.
+        </p>
 
         <form class="filters" method="get" action="items.php">
           <label for="type">Show</label>
@@ -121,7 +238,7 @@ function escapeHtml($value)
           <button type="submit">Filter</button>
         </form>
 
-        <div class="gallery-grid">
+        <div class="gallery-grid <?= $view === 'list' ? 'list-view' : 'card-view' ?>">
           <?php if (empty($items)): ?>
             <p>No items matched your search.</p>
           <?php else: ?>

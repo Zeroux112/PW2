@@ -343,3 +343,11 @@ footer {
     object-fit: cover;
     margin-bottom: 12px;
 }
+
+.gallery-grid.list-view {
+    grid-template-columns: 1fr;
+}
+
+.gallery-grid.list-view .listing img {
+    max-width: 240px;
+}
