@@ -229,7 +229,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="report-found.php" aria-current="page">File for Found Item</a>
         <a href="items.php">Lost Items</a>
         <a href="claim.php">Claim a Finding</a>
-        <a href="profile.php">Profile Settings</a>
+        <a href="profile.php">Profile</a>
       </nav>
     </header>
 
@@ -317,8 +317,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <button type="submit">Submit report</button>
         </form>
-
-        <p><a href="item-found.html">Preview the Found listing</a></p>
       </section>
     </main>
 

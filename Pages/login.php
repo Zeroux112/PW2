@@ -99,7 +99,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="../index.html">Home</a>
         <a href="login.php" aria-current="page">Student Login</a>
         <a href="signup.php">Sign Up</a>
-        <a href="admin-login.html">Administrator Login</a>
       </nav>
     </header>
 
@@ -140,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           <button type="submit">Log in</button>
         </form>
 
-        <p><a href="forgot-password.html">Forgot Password</a></p>
+        <p><a href="forgot-password.php">Forgot Password</a></p>
       </section>
     </main>
 

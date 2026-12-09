@@ -129,7 +129,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="../index.html">Home</a>
         <a href="login.php">Student Login</a>
         <a href="signup.php" aria-current="page">Sign Up</a>
-        <a href="admin-login.html">Administrator Login</a>
       </nav>
     </header>
 

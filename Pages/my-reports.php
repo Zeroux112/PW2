@@ -75,7 +75,7 @@ try {
             <a href="report-found.php">File for Found Item</a>
             <a href="items.php">Lost Items</a>
             <a href="claim.php">Claim a Finding</a>
-            <a href="profile.php">Profile Settings</a>
+            <a href="profile.php">Profile</a>
         </nav>
     </header>
 
@@ -122,7 +122,9 @@ try {
                         <?php if ($report['status'] !== null): ?>
                             <p>
                                 <strong>Status:</strong>
-                                <?= escape($report['status']) ?>
+                                <span data-item-status="<?= escape($report['status']) ?>">
+                                    <?= escape($report['status']) ?>
+                                </span>
                             </p>
                         <?php endif; ?>
 

@@ -19,10 +19,16 @@ $categoryStatement = $pdo->query(
 );
 $categories = $categoryStatement->fetchAll(PDO::FETCH_ASSOC);
 
-$sql = "SELECT items.*, categories.name AS category_name
+$sql = "SELECT items.*, categories.name AS category_name,
+               users.name AS owner_name,
+               users.email AS owner_email,
+               users.phone AS owner_phone
         FROM items
         LEFT JOIN categories
-        ON items.category_id = categories.category_id";
+        ON items.category_id = categories.category_id
+        LEFT JOIN users
+        ON items.reporter_id = users.user_id
+           AND items.report_type = 'Lost'";
 
 $conditions = [];
 $values = [];
@@ -75,7 +81,7 @@ function escapeHtml($value)
         <a href="report-found.php">File for Found Item</a>
         <a href="items.php" aria-current="page">Lost Items</a>
         <a href="claim.php">Claim a Finding</a>
-        <a href="profile.php">Profile Settings</a>
+        <a href="profile.php">Profile</a>
       </nav>
     </header>
 
@@ -134,7 +140,9 @@ function escapeHtml($value)
                   |
                   <?= escapeHtml($item['category_name'] ?? 'Other') ?>
                 </p>
-                <p><?= escapeHtml($item['status']) ?></p>
+                <p data-item-status="<?= escapeHtml($item['status']) ?>">
+                  <?= escapeHtml($item['status']) ?>
+                </p>
                 <p><?= escapeHtml($item['description']) ?></p>
 
                 <?php if (!empty($item['location'])): ?>
@@ -146,7 +154,19 @@ function escapeHtml($value)
                   <?= escapeHtml(date('d M Y', strtotime($item['created_at']))) ?>
                 </p>
 
-                <?php if ($item['report_type'] === 'Found'): ?>
+                <?php if ($item['report_type'] === 'Lost'): ?>
+                  <details>
+                    <summary>View owner details</summary>
+                    <p>Name: <?= escapeHtml($item['owner_name']) ?></p>
+                    <p>Email: <?= escapeHtml($item['owner_email']) ?></p>
+                    <p>Phone: <?= escapeHtml($item['owner_phone']) ?></p>
+                  </details>
+                <?php endif; ?>
+
+                <?php if (
+                    $item['report_type'] === 'Found'
+                    && $item['status'] === 'Available for Claim'
+                ): ?>
                   <p><a href="claim.php">Claim this finding</a></p>
                 <?php endif; ?>
               </article>

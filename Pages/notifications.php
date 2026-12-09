@@ -27,9 +27,9 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-$error = '';
+$error = $_SESSION['notification_error'] ?? '';
 $success = $_SESSION['notification_success'] ?? '';
-unset($_SESSION['notification_success']);
+unset($_SESSION['notification_error'], $_SESSION['notification_success']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $token = $_POST['csrf_token'] ?? '';
@@ -75,10 +75,15 @@ try {
     $statement = $pdo->prepare(
         'SELECT
             notifications.notification_id,
+            notifications.claim_id,
             notifications.message,
             notifications.created_at,
             notifications.read_at,
-            items.name AS item_name
+            claims.status AS claim_status,
+            claims.proposed_meeting_time,
+            claims.pickup_location,
+            items.name AS item_name,
+            items.reporter_id AS item_owner_id
          FROM notifications
          LEFT JOIN claims
             ON notifications.claim_id = claims.claim_id
@@ -118,7 +123,7 @@ try {
         <a href="report-found.php">File for Found Item</a>
         <a href="items.php">Lost Items</a>
         <a href="claim.php">Claim a Finding</a>
-        <a href="profile.php">Profile Settings</a>
+        <a href="profile.php">Profile</a>
       </nav>
     </header>
 
@@ -149,9 +154,94 @@ try {
 
               <?php if ($notification['item_name'] !== null): ?>
                 <p>Item: <?= escape($notification['item_name']) ?></p>
+                <p>Claim status: <?= escape($notification['claim_status']) ?></p>
+
+                <?php if ($notification['proposed_meeting_time'] !== null): ?>
+                  <p>
+                    Proposed time:
+                    <?= escape($notification['proposed_meeting_time']) ?>
+                  </p>
+                <?php endif; ?>
+
+                <?php if ($notification['pickup_location'] !== null): ?>
+                  <p>
+                    Proposed place:
+                    <?= escape($notification['pickup_location']) ?>
+                  </p>
+                <?php endif; ?>
               <?php endif; ?>
 
               <p>Received: <?= escape($notification['created_at']) ?></p>
+
+              <?php if (
+                  $notification['claim_status'] === 'Pending'
+                  && (int) $notification['item_owner_id'] === (int) $_SESSION['user_id']
+              ): ?>
+                <form method="post" action="claim-response.php">
+                  <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= escape($_SESSION['csrf_token']) ?>"
+                  />
+                  <input
+                    type="hidden"
+                    name="claim_id"
+                    value="<?= (int) $notification['claim_id'] ?>"
+                  />
+                  <input type="hidden" name="action" value="approve" />
+                  <button type="submit">Approve claim</button>
+                </form>
+
+                <form method="post" action="claim-response.php">
+                  <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= escape($_SESSION['csrf_token']) ?>"
+                  />
+                  <input
+                    type="hidden"
+                    name="claim_id"
+                    value="<?= (int) $notification['claim_id'] ?>"
+                  />
+                  <input type="hidden" name="action" value="deny" />
+
+                  <label for="reason-<?= (int) $notification['claim_id'] ?>">
+                    Reason for declining
+                  </label>
+                  <select
+                    id="reason-<?= (int) $notification['claim_id'] ?>"
+                    name="reason"
+                    required
+                  >
+                    <option value="">Choose a reason</option>
+                    <option value="place">I cannot meet at the proposed place</option>
+                    <option value="time">I cannot meet at the proposed time</option>
+                    <option value="both">I cannot meet at either the proposed time or place</option>
+                  </select>
+
+                  <button type="submit">Decline claim</button>
+                </form>
+              <?php endif; ?>
+
+              <?php if (
+                  $notification['claim_status'] === 'Pickup Confirmed'
+                  && (int) $notification['item_owner_id'] === (int) $_SESSION['user_id']
+              ): ?>
+                <form method="post" action="claim-response.php">
+                  <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= escape($_SESSION['csrf_token']) ?>"
+                  />
+                  <input
+                    type="hidden"
+                    name="claim_id"
+                    value="<?= (int) $notification['claim_id'] ?>"
+                  />
+                  <input type="hidden" name="action" value="complete" />
+                  <button type="submit">Mark pickup as completed</button>
+                </form>
+              <?php endif; ?>
 
               <?php if ($notification['read_at'] === null): ?>
                 <form method="post" action="notifications.php">

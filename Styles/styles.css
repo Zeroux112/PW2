@@ -124,6 +124,21 @@ main a:hover,
     text-align: center;
 }
 
+.account-card dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 16px;
+}
+
+.account-card dt {
+    font-weight: bold;
+}
+
+.account-card dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
 /* Forms */
 .form-section form,
 .filters {
@@ -298,6 +313,22 @@ footer {
     .table-container {
         overflow: visible;
     }
+}
+
+.listing details > summary {
+    cursor: pointer;
+}
+
+[data-item-status="Securely Handed Over"] {
+    color: #176b32;
+}
+
+[data-item-status="Available for Claim"] {
+    color: #244bc5;
+}
+
+[data-item-status="On Hold"] {
+    color: #a61b1b;
 }
 
 .gallery-grid .listing {
