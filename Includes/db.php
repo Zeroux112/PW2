@@ -2,8 +2,8 @@
 
 $host = 'localhost';
 $database = 'nocturnal_db';
-$username = 'root';
-$password = '';
+$username = 'nocturnal_app';
+$password = 'DatabasePassword123@#';
 
 try {
     $pdo = new PDO(

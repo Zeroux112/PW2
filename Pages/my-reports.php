@@ -82,6 +82,7 @@ try {
     <main>
         <section class="box">
             <h1>My Reports</h1>
+            <p><a href="summary.php">View and print my activity report</a></p>
 
             <?php if ($message !== ''): ?>
                 <p role="status"><?= escape($message) ?></p>
