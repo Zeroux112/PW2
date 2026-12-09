@@ -1,7 +1,7 @@
 
 /* Header and navigation */
 header {
-    background-color: rgb(45, 45, 45);
+    background-color: #78003f;
     font-family: Arial;
     display: flex;
     justify-content: space-between;
@@ -26,7 +26,7 @@ nav a,
 nav a:hover,
 nav a[aria-current="page"],
 .title:hover {
-    color: rgb(94, 228, 94);
+    color: rgb(252, 247, 0);
 }
 
 .title {
@@ -238,7 +238,7 @@ th {
 
 /* Footer */
 footer {
-    background-color: rgb(45, 45, 45);
+    background-color: #78003f;
     color: white;
     font-family: Arial;
     display: flex;
