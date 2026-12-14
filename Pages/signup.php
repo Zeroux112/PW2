@@ -220,8 +220,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 
     <footer>
-      <h4 class="author">Md Nafis Bin Siddiquei and Robin Kuri | 2026</h4>
       <p class="middle-mark-footer">WWW Development Technologies | PW2</p>
+      <p class="author"><a href="mailto:nafis.siddiquei@knf.stud.vu.lt">Md Nafis Bin Siddiquei</a> || <a href="mailto:robin.kuri@knf.stud.vu.lt">Robin Kuri</a></p>
+      <p class="footer-copyright">&copy; 2026 All rights reserved.</p>
     </footer>
   </body>
 </html>

@@ -30,7 +30,7 @@ nav a[aria-current="page"],
 }
 
 .title {
-    font-size: 35px;
+    font-size: 1.875rem;
     font-weight: bolder;
     padding-left: 18px;
 }
@@ -38,6 +38,7 @@ nav a[aria-current="page"],
 /* General page layout */
 body {
     font-family: Arial, sans-serif;
+    font-size: 0.9375rem;
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -241,21 +242,33 @@ footer {
     background-color: #78003f;
     color: white;
     font-family: Arial;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
     align-items: center;
-    flex-wrap: wrap;
     gap: 10px;
     padding: 0 10px;
     margin-top: 40px;
 }
 
-.author {
-    font-size: small;
+.author,
+.middle-mark-footer,
+.footer-copyright {
+    font-size: 10px;
 }
 
-.middle-mark-footer {
-    font-size: 10px;
+.author {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.footer-copyright {
+    text-align: right;
+}
+
+.author a:any-link {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
 }
 
 /* Mobile layout */
