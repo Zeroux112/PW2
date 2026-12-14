@@ -98,6 +98,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Activity Report | Nocturnal</title>
     <link rel="stylesheet" href="../Styles/styles.css" />
+    <script defer src="../Scripts/navigation.js"></script>
   </head>
   <body>
     <header class="no-print">

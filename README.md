@@ -1,8 +1,8 @@
 # Nocturnal — Lost and Found
 
-**Course:** Practical Work 2  
+**Practical Work 2**   
 **Authors:** Md Nafis Bin Siddiquei and Robin Kuri  
-**Contact:** [add a team contact email]  
+**Contact:** nafis.siddiquei@knf.stud.vu.lt
 **Year:** 2026
 
 Nocturnal helps students report lost and found items, browse listings, submit claims, and arrange item handovers.
@@ -81,3 +81,7 @@ There is no account-deletion option in the website. To remove a test account, id
 - Uploaded photos are files, so they must be copied with the project; they are not stored in the SQL database.
 - The project is designed to run locally through XAMPP.
 - The password-reset page does not send an email or verify email ownership. Use it only with test accounts.
+
+## AI Usage
+We used ChatGPT to plan the workflow and troubleshoot errors and help with php. As we used our code from our previous website mostly, most of the work was done by us without the help of AI.
+

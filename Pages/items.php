@@ -148,6 +148,7 @@ function escapeHtml($value)
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lost Items | Nocturnal</title>
     <link rel="stylesheet" href="../Styles/styles.css" />
+    <script defer src="../Scripts/navigation.js"></script>
   </head>
   <body>
     <header>
